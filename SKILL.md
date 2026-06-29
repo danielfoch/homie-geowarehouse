@@ -22,6 +22,7 @@ A single-property lookup is done when you have:
 
 - Verified the GeoWarehouse result matches the requested property.
 - Extracted visible property facts into the output schema in `references/output-schema.md`.
+- Checked the legal description for easement/right-of-way signals, especially `S/T` / `SUBJECT TO`.
 - Captured source timestamp, confidence, and any ambiguity.
 - Reported any inaccessible fields clearly.
 
@@ -77,13 +78,27 @@ Capture visible fields only:
 
 Use `scripts/extract-report-text.py` only on locally saved plain-text report exports. Never feed it credentials, OTPs, cookies, or screenshots.
 
+## Easement / Right-of-Way Triage
+
+Before recommending a paid title search, inspect the legal description.
+
+Decision rule:
+
+- If the legal description contains `S/T`, `SUBJECT TO`, `SUBJ TO`, `SUBJECT TO EASEMENT`, `RIGHT OF WAY`, `R.O.W.`, or similar language, flag likely registered title qualifications and recommend pulling full title before giving the client a firm answer.
+- If the legal description does not contain those signals, say no easement/right-of-way signal is visible from the legal description, but do not represent it as a full title opinion.
+- If the legal description is missing, truncated, image-only, or ambiguous, mark easement status as `unknown` and recommend either getting the full legal description or pulling title.
+
+Client-facing language:
+
+> I can usually do a quick first pass from the legal description. If it says `S/T`, that means "subject to", which often points to an easement, right-of-way, or similar registered interest. If that shows up, the next step is a proper title pull.
+
 ## Report Back
 
 Keep the user-facing summary short:
 
 - Property match status
 - Owner / sale / lot headline
+- Legal-description easement triage: `likely`, `not visible`, or `unknown`
 - Any material investor notes
 - Missing or ambiguous fields
 - Source timestamp
-

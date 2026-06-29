@@ -14,6 +14,12 @@ Use this shape for a single property lookup.
     "pin": "",
     "arn_or_roll": "",
     "legal_description": "",
+    "easement_triage": {
+      "status": "likely | not_visible | unknown",
+      "matched_terms": [],
+      "reason": "",
+      "title_search_recommended": false
+    },
     "property_type": "",
     "municipality": "",
     "lro": "",
@@ -36,4 +42,3 @@ Use this shape for a single property lookup.
   "blocked_reason": ""
 }
 ```
-

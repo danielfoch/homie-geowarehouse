@@ -9,6 +9,12 @@
     "pin": "",
     "arn_or_roll": "",
     "legal_description": "",
+    "easement_triage": {
+      "status": "unknown",
+      "matched_terms": [],
+      "reason": "Legal description not yet available. Once visible, scan for S/T, SUBJECT TO, RIGHT OF WAY, R.O.W., or similar registered-interest language.",
+      "title_search_recommended": false
+    },
     "property_type": "",
     "municipality": "",
     "lro": "",
@@ -30,4 +36,3 @@
   "notes": [],
   "blocked_reason": "Waiting for valid TorontoMLS login and 2FA."
 }
-
